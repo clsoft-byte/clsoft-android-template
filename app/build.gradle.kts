@@ -2,6 +2,13 @@ import org.gradle.api.tasks.testing.Test
 import org.gradle.api.JavaVersion
 import org.gradle.testing.jacoco.plugins.JacocoTaskExtension
 import org.gradle.testing.jacoco.tasks.JacocoReport
+import java.io.File
+
+val signingStoreFile = System.getenv("ANDROID_SIGNING_STORE_FILE") ?: System.getenv("STORE_FILE")
+val signingStorePassword = System.getenv("ANDROID_SIGNING_STORE_PASSWORD") ?: System.getenv("KEYSTORE_PASSWORD")
+val signingKeyAlias = System.getenv("ANDROID_SIGNING_KEY_ALIAS") ?: System.getenv("KEY_ALIAS")
+val signingKeyPassword = System.getenv("ANDROID_SIGNING_KEY_PASSWORD") ?: System.getenv("KEY_PASSWORD")
+val hasCiSigning = !signingStoreFile.isNullOrBlank()
 
 plugins {
     id("com.android.application")
@@ -45,6 +52,17 @@ android {
         }
     }
 
+    signingConfigs {
+        create("releaseFromCi") {
+            if (hasCiSigning) {
+                storeFile = File(signingStoreFile)
+                storePassword = signingStorePassword
+                keyAlias = signingKeyAlias
+                keyPassword = signingKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         debug {
             isMinifyEnabled = false
@@ -52,8 +70,12 @@ android {
 
         release {
             isMinifyEnabled = false
-            // Template-only signing so assemble/bundle release tasks can run without production keys.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (hasCiSigning) {
+                signingConfigs.getByName("releaseFromCi")
+            } else {
+                // Template-only fallback so assemble/bundle release tasks can run without production keys.
+                signingConfigs.getByName("debug")
+            }
         }
     }
 

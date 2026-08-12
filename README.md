@@ -108,6 +108,17 @@ KEY_ALIAS
 KEY_PASSWORD
 ```
 
+El workflow decodifica `STORE_FILE_BASE64` y expone estas variables para Gradle:
+
+```text
+ANDROID_SIGNING_STORE_FILE
+ANDROID_SIGNING_STORE_PASSWORD
+ANDROID_SIGNING_KEY_ALIAS
+ANDROID_SIGNING_KEY_PASSWORD
+```
+
+Si esos secrets existen, `assembleProdRelease` y `bundleProdRelease` usan la firma de CI. Si no existen, el template usa debug signing como fallback para permitir pruebas locales.
+
 Nota: en `development` y `qa` el secret se llama igual (`FIREBASE_APP_ID`), pero el valor es distinto porque vive dentro de cada environment.
 
 Si quieres probar `android-full-pipeline.yml` con `deploy_dev` o `deploy_qa` encendidos, usa secrets a nivel repo con estos nombres:

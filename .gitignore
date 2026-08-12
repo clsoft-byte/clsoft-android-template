@@ -8,4 +8,5 @@ local.properties
 *.jks
 *.keystore
 *.log
-
+google-services.json
+app/src/*/google-services.json

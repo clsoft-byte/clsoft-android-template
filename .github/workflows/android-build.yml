@@ -1,0 +1,25 @@
+name: Android Build
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - dev
+  workflow_dispatch:
+
+jobs:
+  build-debug:
+    uses: clsoft-byte/clsoft-android-workflows/.github/workflows/android-build.yml@v1
+    permissions:
+      contents: read
+    with:
+      java-version: "17"
+      gradle-arguments: "--stacktrace --no-daemon --no-watch-fs"
+      build-type: debug
+      assemble-task: assembleDevDebug
+      artifact-name: android-debug-apk
+      artifact-path: app/build/outputs/apk/dev/debug/*.apk
+      timeout-minutes: 60
+

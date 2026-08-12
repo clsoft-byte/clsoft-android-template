@@ -1,0 +1,31 @@
+name: Android Deploy QA
+
+permissions:
+  contents: read
+  pull-requests: read
+
+on:
+  push:
+    branches:
+      - qa
+  workflow_dispatch:
+
+jobs:
+  deploy-qa:
+    uses: clsoft-byte/clsoft-android-workflows/.github/workflows/android-deploy-qa.yml@v1
+    permissions:
+      contents: read
+      pull-requests: read
+    with:
+      java-version: "17"
+      gradle-arguments: "--stacktrace --no-daemon --no-watch-fs"
+      assemble-task: assembleQaRelease
+      artifact-path: app/build/outputs/apk/qa/release/*.apk
+      firebase-groups: qa-testers
+      release-notes-mode: auto
+      environment-name: qa
+      timeout-minutes: 60
+    secrets:
+      FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
+      FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+      FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}

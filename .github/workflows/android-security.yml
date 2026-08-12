@@ -1,0 +1,32 @@
+name: Android Security
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches:
+      - dev
+      - qa
+      - main
+  push:
+    branches:
+      - dev
+      - qa
+      - main
+  workflow_dispatch:
+
+jobs:
+  security:
+    uses: clsoft-byte/clsoft-android-workflows/.github/workflows/android-security.yml@v1
+    permissions:
+      contents: read
+    with:
+      java-version: "17"
+      gradle-arguments: "--stacktrace --no-daemon --no-watch-fs"
+      run-gitleaks: true
+      run-sbom: true
+      sbom-task: cyclonedxBom
+      sbom-artifact-name: android-security-reports
+      timeout-minutes: 60
+

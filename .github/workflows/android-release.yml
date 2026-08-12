@@ -1,0 +1,36 @@
+name: Android Release
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+jobs:
+  release:
+    uses: clsoft-byte/clsoft-android-workflows/.github/workflows/android-release.yml@v1
+    permissions:
+      contents: read
+    with:
+      java-version: "17"
+      gradle-arguments: "--stacktrace --no-daemon --no-watch-fs"
+      build-apk: true
+      assemble-task: assembleProdRelease
+      build-aab: true
+      bundle-task: bundleProdRelease
+      apk-artifact-name: android-release-apk
+      aab-artifact-name: android-release-aab
+      environment-name: production
+      artifact-retention-days: 30
+      timeout-minutes: 90
+    secrets:
+      STORE_FILE_BASE64: ${{ secrets.STORE_FILE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+

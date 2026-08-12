@@ -1,0 +1,41 @@
+name: Android CI
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches:
+      - dev
+      - qa
+      - main
+  push:
+    branches:
+      - dev
+      - qa
+      - main
+  workflow_dispatch:
+
+jobs:
+  ci:
+    uses: clsoft-byte/clsoft-android-workflows/.github/workflows/android-ci.yml@v1
+    permissions:
+      contents: read
+    with:
+      java-version: "17"
+      gradle-arguments: "--stacktrace --no-daemon --no-watch-fs"
+      run-detekt: true
+      detekt-task: detekt
+      run-lint: true
+      lint-task: lintDevDebug
+      run-unit-tests: true
+      unit-test-task: testDevDebugUnitTest
+      run-coverage: true
+      coverage-task: jacocoTestReport
+      minimum-line-coverage: 0
+      coverage-report-path: app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml
+      run-build: true
+      build-task: assembleDevDebug
+      upload-reports: true
+      timeout-minutes: 60
+

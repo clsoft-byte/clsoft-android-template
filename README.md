@@ -15,6 +15,9 @@ clsoft-byte/clsoft-android-workflows@v1
 - Deploy QA a Firebase App Distribution.
 - Release production con APK/AAB y firma opcional.
 - Full pipeline manual con banderas apagadas por default.
+- Flavors `dev`, `qa` y `prod` con recursos separados.
+- Varias pruebas unitarias sobre logica de negocio simple.
+- Configuracion basica de Android Lint y Detekt.
 
 ## Bootstrap
 
@@ -35,6 +38,8 @@ gradlew.bat
 gradle/wrapper/gradle-wrapper.jar
 gradle/wrapper/gradle-wrapper.properties
 ```
+
+Sin esos archivos, GitHub Actions fallara porque los workflows ejecutan `./gradlew`.
 
 ## Crear Repo De Prueba
 
@@ -138,6 +143,18 @@ jacocoTestReport
 cyclonedxBom
 detekt
 ```
+
+## Pruebas Incluidas
+
+El template incluye pruebas para:
+
+```text
+GreetingTest
+AppEnvironmentRegistryTest
+FareCalculatorTest
+```
+
+Estas pruebas validan logica pura, seleccion de ambientes y calculos simples. La idea es que CI tenga algo real para ejecutar sin depender de servicios externos.
 
 ## Flujo Esperado
 

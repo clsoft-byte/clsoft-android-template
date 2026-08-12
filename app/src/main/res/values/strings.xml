@@ -1,4 +1,4 @@
 <resources>
     <string name="app_name">Workflows Template</string>
+    <string name="environment_name">Local</string>
 </resources>
-

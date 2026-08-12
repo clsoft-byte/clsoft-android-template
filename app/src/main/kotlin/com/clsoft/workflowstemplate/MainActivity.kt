@@ -9,12 +9,11 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(
             TextView(this).apply {
-                text = greeting()
+                text = greeting(getString(R.string.environment_name))
                 textSize = 20f
             }
         )
     }
 }
 
-fun greeting(): String = "Android workflows template"
-
+fun greeting(environmentName: String): String = "Android workflows template - $environmentName"

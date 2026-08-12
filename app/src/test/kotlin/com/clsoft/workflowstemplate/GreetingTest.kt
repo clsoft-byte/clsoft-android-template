@@ -5,8 +5,7 @@ import org.junit.Test
 
 class GreetingTest {
     @Test
-    fun greetingReturnsTemplateName() {
-        assertEquals("Android workflows template", greeting())
+    fun greetingReturnsTemplateNameWithEnvironment() {
+        assertEquals("Android workflows template - QA", greeting("QA"))
     }
 }
-

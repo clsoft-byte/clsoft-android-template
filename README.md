@@ -1,10 +1,18 @@
-# Android Consumer Template
+# CLSoft Android Template
 
-Proyecto Android minimo para probar los reusable workflows de:
+Proyecto Android de ejemplo para probar los reusable workflows de:
 
 ```text
 clsoft-byte/clsoft-android-workflows@v1
 ```
+
+La app esta hecha con Jetpack Compose y consume la API publica de JSONPlaceholder:
+
+```text
+https://jsonplaceholder.typicode.com/posts
+```
+
+Muestra una lista de posts y al seleccionar un elemento abre su detalle.
 
 ## Que Prueba
 
@@ -16,52 +24,44 @@ clsoft-byte/clsoft-android-workflows@v1
 - Release production con APK/AAB y firma opcional.
 - Full pipeline manual con banderas apagadas por default.
 - Flavors `dev`, `qa` y `prod` con recursos separados.
-- Varias pruebas unitarias sobre logica de negocio simple.
+- Jetpack Compose con Material 3.
+- Consumo HTTP de una API publica sin autenticacion.
+- Lista y detalle con estado de carga, error y retry.
+- Unit tests de repositorio y ViewModel.
 - Configuracion basica de Android Lint y Detekt.
 
-## Bootstrap
-
-Este template no incluye Gradle Wrapper generado. Antes de subirlo como repo de prueba, genera el wrapper:
-
-```bash
-cd templates/android-consumer-template
-gradle wrapper --gradle-version 8.10.2
-```
-
-Tambien puedes abrir el proyecto en Android Studio y generar/sincronizar el wrapper desde ahi.
-
-El repo de prueba debe terminar incluyendo:
+## Estructura
 
 ```text
-gradlew
-gradlew.bat
-gradle/wrapper/gradle-wrapper.jar
-gradle/wrapper/gradle-wrapper.properties
+app/src/main/kotlin/com/clsoft/workflowstemplate/data
+app/src/main/kotlin/com/clsoft/workflowstemplate/domain
+app/src/main/kotlin/com/clsoft/workflowstemplate/ui
+app/src/main/kotlin/com/clsoft/workflowstemplate/ui/theme
 ```
 
-Sin esos archivos, GitHub Actions fallara porque los workflows ejecutan `./gradlew`.
+## Ejecutar Localmente
 
-## Crear Repo De Prueba
-
-1. Crea un repo nuevo en GitHub, por ejemplo:
-
-```text
-android-workflows-consumer-template
-```
-
-2. Copia el contenido de esta carpeta al repo nuevo.
-
-3. Genera el Gradle Wrapper.
-
-4. Sube el proyecto:
+El repo ya incluye Gradle Wrapper:
 
 ```bash
-git add .
-git commit -m "Add Android workflows consumer template"
-git push origin main
+./gradlew assembleDevDebug
 ```
 
-5. Crea ramas:
+Para validar lo mismo que CI:
+
+```bash
+./gradlew testDevDebugUnitTest lintDevDebug detekt jacocoTestReport --stacktrace --no-daemon --no-watch-fs
+```
+
+Para validar QA/release/SBOM:
+
+```bash
+./gradlew assembleQaRelease assembleProdRelease bundleProdRelease cyclonedxBom --stacktrace --no-daemon --no-watch-fs
+```
+
+## Ramas De Prueba
+
+Si quieres probar todos los triggers:
 
 ```bash
 git checkout -b dev
@@ -149,12 +149,11 @@ detekt
 El template incluye pruebas para:
 
 ```text
-GreetingTest
-AppEnvironmentRegistryTest
-FareCalculatorTest
+JsonPlaceholderPostsRepositoryTest
+PostsViewModelTest
 ```
 
-Estas pruebas validan logica pura, seleccion de ambientes y calculos simples. La idea es que CI tenga algo real para ejecutar sin depender de servicios externos.
+Estas pruebas validan mapeo de datos, ordenamiento, estado de carga, seleccion de detalle y manejo de errores.
 
 ## Flujo Esperado
 

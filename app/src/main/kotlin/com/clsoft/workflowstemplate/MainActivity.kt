@@ -1,19 +1,36 @@
 package com.clsoft.workflowstemplate
 
-import android.app.Activity
 import android.os.Bundle
-import android.widget.TextView
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import com.clsoft.workflowstemplate.data.JsonPlaceholderPostsApi
+import com.clsoft.workflowstemplate.data.JsonPlaceholderPostsRepository
+import com.clsoft.workflowstemplate.ui.PostsApp
+import com.clsoft.workflowstemplate.ui.theme.PostsTheme
 
-class MainActivity : Activity() {
+class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(
-            TextView(this).apply {
-                text = greeting(getString(R.string.environment_name))
-                textSize = 20f
+        enableEdgeToEdge()
+        setContent {
+            val baseUrl = getString(R.string.api_base_url)
+            val repository = remember(baseUrl) {
+                JsonPlaceholderPostsRepository(
+                    api = JsonPlaceholderPostsApi(baseUrl = baseUrl),
+                )
             }
-        )
+
+            PostsTheme {
+                Surface(modifier = Modifier.fillMaxSize()) {
+                    PostsApp(repository = repository)
+                }
+            }
+        }
     }
 }
 
-fun greeting(environmentName: String): String = "Android workflows template - $environmentName"

@@ -1,4 +1,4 @@
 <resources>
-    <string name="environment_name">Production</string>
+    <string name="app_name">CLSoft Posts</string>
+    <string name="api_base_url">https://jsonplaceholder.typicode.com</string>
 </resources>
-
